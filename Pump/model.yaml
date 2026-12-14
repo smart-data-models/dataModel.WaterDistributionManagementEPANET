@@ -5,36 +5,36 @@ Pump:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -139,7 +139,7 @@ Pump:
       x-ngsi:
         type: Relationship
     energyPrice:
-      description: 'The average or nominal price of energy in monetary units. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code'
+      description: The average or nominal price of energy in monetary units. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code
       type: number
       x-ngsi:
         type: Property
@@ -170,7 +170,7 @@ Pump:
       x-ngsi:
         type: Property
     flow:
-      description: 'Rate of flow from `startsAt` node to `endsAt` node, measured by a device at the link (pipe, valve or pump)'
+      description: Rate of flow from `startsAt` node to `endsAt` node, measured by a device at the link (pipe, valve or pump)
       properties:
         observedBy:
           anyOf:
@@ -216,9 +216,9 @@ Pump:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     initialStatus:
-      description: 'The link status at the start of the simulation. Enum:''OPEN, CLOSED, CV'''
+      description: The link status at the start of the simulation. Enum:'OPEN, CLOSED, CV'
       enum:
         - OPEN
         - CLOSED
@@ -228,20 +228,26 @@ Pump:
         model: https://schema.org/Text
         type: Property
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -256,11 +262,15 @@ Pump:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -268,6 +278,8 @@ Pump:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -282,11 +294,15 @@ Pump:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -296,6 +312,8 @@ Pump:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -310,17 +328,23 @@ Pump:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -335,11 +359,15 @@ Pump:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -349,6 +377,8 @@ Pump:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -368,6 +398,7 @@ Pump:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -379,6 +410,8 @@ Pump:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -415,12 +448,12 @@ Pump:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
     power:
-      description: 'The power supplied by the pump. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code'
+      description: The power supplied by the pump. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code
       type: number
       x-ngsi:
         model: https://schema.org/Number
@@ -481,12 +514,12 @@ Pump:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
     speed:
-      description: 'The relative speed setting of the Pump. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code'
+      description: The relative speed setting of the Pump. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code
       type: number
       x-ngsi:
         model: https://schema.org/Number
@@ -510,7 +543,7 @@ Pump:
       x-ngsi:
         type: Relationship
     status:
-      description: 'The dynamic state of the node. Enum:''OPEN, CLOSED, CV'''
+      description: The dynamic state of the node. Enum:'OPEN, CLOSED, CV'
       enum:
         - OPEN
         - CLOSED
@@ -520,7 +553,7 @@ Pump:
         model: https://schema.org/Text
         type: Property
     tag:
-      description: 'An optional text string used to assign the pipe to a category, perhaps one based on age or material'
+      description: An optional text string used to assign the pipe to a category, perhaps one based on age or material
       type: string
       x-ngsi:
         model: https://schema.org/Text
@@ -533,7 +566,7 @@ Pump:
       x-ngsi:
         type: Property
     velocity:
-      description: 'Observed velocity in the link (pipe, valve or pump)'
+      description: Observed velocity in the link (pipe, valve or pump)
       properties:
         observedBy:
           description: Where the velocity has been observed
@@ -553,7 +586,7 @@ Pump:
       description: 'Geoproperty. Coordinates of all vertices in the pump, ordered from the startsAt node to the endsAt node and encoded as a GeoJSON '
       oneOf:
         - $id: https://geojson.org/schema/MultiPoint.json
-          $schema: "http://json-schema.org/draft-07/schema#"
+          $schema: http://json-schema.org/draft-07/schema#
           properties:
             bbox:
               items:
@@ -577,7 +610,7 @@ Pump:
           title: GeoJSON MultiPoint
           type: object
         - $id: https://geojson.org/schema/Point.json
-          $schema: "http://json-schema.org/draft-07/schema#"
+          $schema: http://json-schema.org/draft-07/schema#
           properties:
             bbox:
               items:
@@ -605,8 +638,8 @@ Pump:
     - startsAt
     - endsAt
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/blob/master/Pump/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pump/schema.json
   x-model-tags: FIWARE4WATER

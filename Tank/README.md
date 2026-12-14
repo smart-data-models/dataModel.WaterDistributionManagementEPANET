@@ -7,7 +7,7 @@ Version: 0.0.1
 This entity contains a harmonised description of a generic tank made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/blob/master/Tank/doc/spec.md)
 

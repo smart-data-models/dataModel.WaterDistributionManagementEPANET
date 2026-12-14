@@ -1,52 +1,103 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Pattern: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pattern/model.yaml#/Pattern"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pattern/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic pattern made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
   title: Pattern
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Pattern
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pattern/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pattern/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic pattern made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: Pattern data model
+  url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/tree/master/Pattern
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPatternEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Pattern
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Pattern'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pattern/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    type: Pattern
+                    description: Open Text
+                    multipliers:
+                    - 0.5692
+                    - 0.4647
+                    - 0.4385
+                    - 0.3604
+                    - 0.3098
+                    - 0.3345
+                    startTime: '2020-02-20T17:43:00Z'
+                    tag: DMA1
+                    timeStep: 3600
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pattern/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    type: Pattern
+                    createdAt: '2020-02-20T17:43:00Z'
+                    description:
+                      type: Property
+                      value: Open Text
+                    modifiedAt: '2020-02-20T17:43:00Z'
+                    multipliers:
+                      type: Property
+                      value:
+                      - 0.5692
+                      - 0.4647
+                      - 0.4385
+                      - 0.3604
+                      - 0.3098
+                      - 0.3345
+                      unitCode: C62
+                    startTime:
+                      type: Property
+                      value: 00:00
+                    tag:
+                      type: Property
+                      value: DMA1
+                    timeStep:
+                      type: Property
+                      value: 3600
+                      unitCode: SEC
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+components:
+  schemas:
+    Pattern:
+      $ref: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pattern/model.yaml#/Pattern

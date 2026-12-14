@@ -1,52 +1,159 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Pump: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pump/model.yaml#/Pump"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pump/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic pump made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
   title: Pump
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Pump
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pump/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pump/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic pump made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: Pump data model
+  url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/tree/master/Pump
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPumpEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Pump
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Pump'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pump/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Pump:85zhnf58-0d4c-h4g854g-b7d0-3310klm
+                    type: Pump
+                    efficCurve: urn:ngsi-ld:Curve:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    endsAt: urn:ngsi-ld:Reservoir:1863179e-3768-4480-9167-ff21f870dd19
+                    energyPattern: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    energyPrice: 0.8
+                    initialStatus: OPEN
+                    power: 100
+                    pumpPattern: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    speed: 1.2
+                    startsAt: urn:ngsi-ld:Junction:63fe7d79-0d4c-4da9-b7d0-3340efa0656a
+                    status: OPEN
+                    tag: DMA1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pump/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Pump:85zhnf58-0d4c-h4g854g-b7d0-3310klm
+                    type: Pump
+                    efficCurve:
+                      type: Relationship
+                      object: urn:ngsi-ld:Curve:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    endsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:Reservoir:1863179e-3768-4480-9167-ff21f870dd19
+                    energyPattern:
+                      type: Relationship
+                      object: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    energyPrice:
+                      type: Property
+                      value: 0.8
+                      unitCode: C62
+                    energyUse:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 50
+                        unitCode: KWT
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    flow:
+                      type: Property
+                      value:
+                        value: 20
+                        unitCode: G51
+                      observedBy:
+                        object: urn:ngsi-ld:Device:device-9845A
+                        type: Relationship
+                    initialStatus:
+                      type: Property
+                      value: OPEN
+                    power:
+                      type: Property
+                      value: 100
+                      unitCode: KWT
+                    pumpPattern:
+                      type: Relationship
+                      object: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    quality:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 0.5
+                        unitCode: F27
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    speed:
+                      type: Property
+                      value: 1.2
+                      unitCode: MTS
+                    startsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:Junction:63fe7d79-0d4c-4da9-b7d0-3340efa0656a
+                    status:
+                      type: Property
+                      value: OPEN
+                    tag:
+                      type: Property
+                      value: DMA1
+                    velocity:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 2
+                        unitCode: MTS
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    vertices:
+                      type: GeoProperty
+                      value:
+                        type: MultiPoint
+                        coordinates:
+                        - - 24.40623
+                          - 60.17966
+                        - - 24.50623
+                          - 60.27966
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+components:
+  schemas:
+    Pump:
+      $ref: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pump/model.yaml#/Pump

@@ -1,52 +1,182 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Junction: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Junction/model.yaml#/Junction"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Junction/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic junction made for the Water Network Management domain. This entity is primarily associated with the water network management vertical and related IoT applications.
   title: Junction
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Junction
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Junction/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Junction/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic junction made for the Water Network Management domain. This entity is primarily associated with the water network management vertical and related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: Junction data model
+  url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/tree/master/Junction
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getJunctionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Junction
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Junction'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Junction/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Junction:63fe7d79-0d4c-4da9-b7d0-3340efa0656a
+                    type: Junction
+                    demandCategory:
+                      value: 1.763868462
+                      baseDemand: agriculture demand
+                      demandPattern: fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    description: This entity contains a harmonised description of a Junction
+                    elevation: 105.8
+                    emitterCoefficient: 0.526
+                    initialQuality:
+                      value: 0.5
+                    location:
+                      coordinates:
+                      - 24.30623
+                      - 60.07966
+                      type: Point
+                    sourceCategory:
+                      value: CategoryX
+                      sourceType: MASS
+                      sourceQuality: 1.2
+                      sourcePattern: fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    tag: DMA1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Junction/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Junction:63fe7d79-0d4c-4da9-b7d0-3340efa0656a
+                    type: Junction
+                    demandCategory:
+                      type: Property
+                      value:
+                        type: Property
+                        value: agriculture demand
+                      baseDemand:
+                        type: Property
+                        value: '1.763868462'
+                        unitCode: MQS
+                      demandPattern:
+                        type: Relationship
+                        object: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533
+                    description:
+                      type: Property
+                      value: This entity contains a harmonised description of a Junction
+                    elevation:
+                      type: Property
+                      value: 105.8
+                      unitCode: MTR
+                    emitterCoefficient:
+                      type: Property
+                      value: 0.526
+                      unitCode: S4
+                    head:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 20
+                        unitCode: MTR
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    initialQuality:
+                      type: Property
+                      value: 0.5
+                      unitCode: M1
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 24.30623
+                        - 60.07966
+                    pressure:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 20
+                        unitCode: MTR
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    quality:
+                      type: Property
+                      value:
+                        value: 0.5
+                        unitCode: M1
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    sourceCategory:
+                      type: Property
+                      value:
+                        type: Property
+                        value: CategoryX
+                      sourceType:
+                        type: Property
+                        value: MASS
+                      sourceQuality:
+                        type: Property
+                        value: 1.2
+                        unitCode: M1
+                      sourcePattern:
+                        type: Relationship
+                        object: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    sourceMassInflow:
+                      type: Property
+                      value:
+                        value: 100
+                        unitCode: F27
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    supply:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 150
+                        unitCode: LTR
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    tag:
+                      type: Property
+                      value: DMA1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+components:
+  schemas:
+    Junction:
+      $ref: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Junction/model.yaml#/Junction

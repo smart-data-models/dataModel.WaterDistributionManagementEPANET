@@ -1,52 +1,214 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Tank: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/model.yaml#/Tank"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic tank made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
   title: Tank
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Tank
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic tank made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: Tank data model
+  url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/tree/master/Tank
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTankEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Tank
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Tank'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Tank:1863179e-3968-4493-9167-ee21f880cc02
+                    type: Tank
+                    bulkReactionCoefficient: 0.7
+                    description: Free Text
+                    elevation: 112.9
+                    initLevel: 3
+                    initialQuality: 0.5
+                    location:
+                      coordinates:
+                      - 24.30623
+                      - 60.07966
+                      type: Point
+                    maxLevel: 6.75
+                    minLevel: 0
+                    minVolume: 0
+                    mixingFraction: 0.7
+                    mixingModel: MIXED
+                    nominalDiameter: 13.73
+                    sourceCategory:
+                      value: category1
+                      sourceType: MASS
+                      sourceQuality: 1.2
+                      sourcePattern: fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    tag: DMA1
+                    volumeCurve: urn:ngsi-ld:Curve:fAM-8ca3-4533-a2eb-12015
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Tank:1863179e-3968-4493-9167-ee21f880cc02
+                    type: Tank
+                    bulkReactionCoefficient:
+                      type: Property
+                      value: 0.7
+                      unitCode: E91
+                    description:
+                      type: Property
+                      value: Free Text
+                    elevation:
+                      type: Property
+                      value: 112.9
+                      unitCode: MTR
+                    head:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 20
+                        unitCode: MTR
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    initLevel:
+                      type: Property
+                      value: 3
+                      unitCode: MTR
+                    initialQuality:
+                      type: Property
+                      value: 0.5
+                      unitCode: M1
+                    level:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 20
+                        unitCode: MTR
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 24.30623
+                        - 60.07966
+                    maxLevel:
+                      type: Property
+                      value: 6.75
+                      unitCode: MTR
+                    minLevel:
+                      type: Property
+                      value: 0
+                      unitCode: MTR
+                    minVolume:
+                      type: Property
+                      value: 0
+                      unitCode: MTQ
+                    mixingFraction:
+                      type: Property
+                      value: 0.7
+                      unitCode: C62
+                    mixingModel:
+                      type: Property
+                      value: MIXED
+                    nominalDiameter:
+                      type: Property
+                      value: 13.73
+                      unitCode: MTR
+                    pressure:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 20
+                        unitCode: MTR
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    quality:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 0.5
+                        unitCode: M1
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    sourceCategory:
+                      type: Property
+                      value:
+                        type: Property
+                        value: category1
+                      sourceType:
+                        type: Property
+                        value: MASS
+                      sourceQuality:
+                        type: Property
+                        value: 1.2
+                        unitCode: M1
+                      sourcePattern:
+                        type: Relationship
+                        object: urn:ngsi-ld:Pattern:fbcb5fc8-8ca3-4533-a2eb-34bc89262190
+                    sourceMassInflow:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 100
+                        unitCode: F27
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    supply:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 150
+                        unitCode: LTR
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    tag:
+                      type: Property
+                      value: DMA1
+                    volumeCurve:
+                      type: Relationship
+                      object: urn:ngsi-ld:Curve:fAM-8ca3-4533-a2eb-12015
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+components:
+  schemas:
+    Tank:
+      $ref: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Tank/model.yaml#/Tank

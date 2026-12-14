@@ -11,36 +11,36 @@ SimulationScenario:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -178,7 +178,7 @@ SimulationScenario:
         model: https://schema.org/Number
         type: Property
     demandModel:
-      description: 'Specifies whether the analysis is pressure driven (PDA) or demand driven (DDA). Enum:''DDA, PDA'''
+      description: Specifies whether the analysis is pressure driven (PDA) or demand driven (DDA). Enum:'DDA, PDA'
       enum:
         - DDA
         - PDA
@@ -192,13 +192,13 @@ SimulationScenario:
       x-ngsi:
         type: Property
     diffusivity:
-      description: 'Molecular diffusivity of the chemical analysed in a quality analysis, relative to diffusivity of chlorine in water'
+      description: Molecular diffusivity of the chemical analysed in a quality analysis, relative to diffusivity of chlorine in water
       type: number
       x-ngsi:
         model: https://schema.org/Number
         type: Property
     duration:
-      description: 'Duration of the simulation, given in seconds'
+      description: Duration of the simulation, given in seconds
       type: number
       x-ngsi:
         model: https://schema.org/Number
@@ -236,7 +236,7 @@ SimulationScenario:
       x-ngsi:
         type: Property
     flow:
-      description: 'Rate of flow from `startsAt` node to `endsAt` node, measured by a device at the link (pipe, valve or pump)'
+      description: Rate of flow from `startsAt` node to `endsAt` node, measured by a device at the link (pipe, valve or pump)
       properties:
         observedBy:
           anyOf:
@@ -267,7 +267,7 @@ SimulationScenario:
         model: https://schema.org/Number
         type: Property
     flowUnits:
-      description: 'Units in which flow rates are expressed in the simulation. Allowable options are CFS (cubic feet per second), GPM (gallons per minute), MGD (million gallons per day), IMGD (imperial MGD), AFD (acre-feet per day), LPS (litres pre second), LPM (litres per minute), MLD (million litres per day), CMH (cubic metres per hour) and CMD (cubic metres per day). Enum:''AFD, CFS, CMD, CMH, GPM, IMGD, LPS, LPM, MLD, MGD'''
+      description: Units in which flow rates are expressed in the simulation. Allowable options are CFS (cubic feet per second), GPM (gallons per minute), MGD (million gallons per day), IMGD (imperial MGD), AFD (acre-feet per day), LPS (litres pre second), LPM (litres per minute), MLD (million litres per day), CMH (cubic metres per hour) and CMD (cubic metres per day). Enum:'AFD, CFS, CMD, CMH, GPM, IMGD, LPS, LPM, MLD, MGD'
       enum:
         - AFD
         - CFS
@@ -308,7 +308,7 @@ SimulationScenario:
         model: https://schema.org/URL
         type: Relationship
     head:
-      description: 'Observed head at the node (junction, tank or reservoir)'
+      description: Observed head at the node (junction, tank or reservoir)
       properties:
         observedBy:
           anyOf:
@@ -339,7 +339,7 @@ SimulationScenario:
         model: https://schema.org/Number
         type: Property
     headlossFormula:
-      description: 'Formula used for computing head loss for flow through a pipe. The choices are the Hazen-Williams (H-W), Darcy-Weisbach (D-W) or Chezy-Manning (C-M) formulas. Allowable options are ''H-W'', ''D-W'', ''C-M''. Enum:''C-M, D-W, H-W'''
+      description: Formula used for computing head loss for flow through a pipe. The choices are the Hazen-Williams (H-W), Darcy-Weisbach (D-W) or Chezy-Manning (C-M) formulas. Allowable options are 'H-W', 'D-W', 'C-M'. Enum:'C-M, D-W, H-W'
       enum:
         - H-W
         - D-W
@@ -371,7 +371,7 @@ SimulationScenario:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     initialQuality:
       description: Initial quality in the network component
       properties:
@@ -398,7 +398,7 @@ SimulationScenario:
       x-ngsi:
         type: Property
     initialStatus:
-      description: 'The link status at the start of the simulation. Enum:''OPEN, CLOSED, CV'''
+      description: The link status at the start of the simulation. Enum:'OPEN, CLOSED, CV'
       enum:
         - OPEN
         - CLOSED
@@ -461,20 +461,26 @@ SimulationScenario:
       x-ngsi:
         type: Property
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -489,11 +495,15 @@ SimulationScenario:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -501,6 +511,8 @@ SimulationScenario:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -515,11 +527,15 @@ SimulationScenario:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -529,6 +545,8 @@ SimulationScenario:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -543,17 +561,23 @@ SimulationScenario:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -568,11 +592,15 @@ SimulationScenario:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -582,6 +610,8 @@ SimulationScenario:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -601,6 +631,7 @@ SimulationScenario:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -612,6 +643,8 @@ SimulationScenario:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -647,7 +680,7 @@ SimulationScenario:
       items:
         properties:
           controlType:
-            description: 'Type of trigger for the control. A sub-property of the Property ''control''. Enum:''HILEVEL, LOWLEVEL, TIMEOFDAY, TIMER'''
+            description: Type of trigger for the control. A sub-property of the Property 'control'. Enum:'HILEVEL, LOWLEVEL, TIMEOFDAY, TIMER'
             enum:
               - HILEVEL
               - LOWLEVEL
@@ -665,7 +698,7 @@ SimulationScenario:
                 type: string
               - format: uri
                 type: string
-            description: 'Link controlled. A sub-relationship of the Property ''control''. Reference to an entity of type ''Pipe'', ''Pump'' or ''Valve'''
+            description: Link controlled. A sub-relationship of the Property 'control'. Reference to an entity of type 'Pipe', 'Pump' or 'Valve'
             x-ngsi:
               model: https://schema.org/URL
               type: Relationship
@@ -677,7 +710,7 @@ SimulationScenario:
                 type: string
               - format: uri
                 type: string
-            description: 'Node which is monitored for control trigger level. A sub-relationship of the Property ''control''.  Reference to an entity of type ''Junction'', ''Tank'' or ''Reservoir'''
+            description: Node which is monitored for control trigger level. A sub-relationship of the Property 'control'.  Reference to an entity of type 'Junction', 'Tank' or 'Reservoir'
             x-ngsi:
               model: https://schema.org/URL
               type: Relationship
@@ -694,7 +727,7 @@ SimulationScenario:
               model: https://schema.org/Number
               type: Property
           type:
-            description: 'Description of a control applied to the network for the simulation. Enum:''controlledLink, controlType, monitoredNode, setting, triggerLevel'''
+            description: Description of a control applied to the network for the simulation. Enum:'controlledLink, controlType, monitoredNode, setting, triggerLevel'
             type: string
             x-ngsi:
               model: https://schema.org/Text
@@ -721,7 +754,7 @@ SimulationScenario:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -739,7 +772,7 @@ SimulationScenario:
         model: https://schema.org/Number
         type: Property
     pressure:
-      description: 'Observed pressure at the node (junction, tank or reservoir)'
+      description: Observed pressure at the node (junction, tank or reservoir)
       properties:
         observedBy:
           anyOf:
@@ -802,7 +835,7 @@ SimulationScenario:
         type: Property
         units: seconds
     qualityType:
-      description: 'Type of water quality analysis. Enum:''chem, age, trace, none'''
+      description: Type of water quality analysis. Enum:'chem, age, trace, none'
       enum:
         - age
         - chem
@@ -852,7 +885,7 @@ SimulationScenario:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -877,7 +910,7 @@ SimulationScenario:
           x-ngsi:
             type: Relationship
         sourceQuality:
-          description: 'Baseline or average concentration (or mass flow rate) of source. A sub-property of the Property ''sourceCategory''. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code'
+          description: Baseline or average concentration (or mass flow rate) of source. A sub-property of the Property 'sourceCategory'. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code
           type: number
           x-ngsi:
             model: https://schema.org/Number
@@ -904,7 +937,7 @@ SimulationScenario:
         model: https://schema.org/Text
         type: Property
     sourceMassInflow:
-      description: 'Observed source mass inflow at the node (junction, tank or reservoir)'
+      description: Observed source mass inflow at the node (junction, tank or reservoir)
       properties:
         observedBy:
           anyOf:
@@ -942,7 +975,7 @@ SimulationScenario:
         type: Property
         units: seconds
     statistic:
-      description: 'The type of statistical post-processing that is done on the time series of simulation results generated. Options are AVERAGED (report time-averaged results), MINIMUM (report only minimum values), MAXIMUM (report only maximum values), RANGE (report difference between minimum and maximum values) and NONE (report full time series). Enum:''averaged, minimum, maximum, range, none'''
+      description: The type of statistical post-processing that is done on the time series of simulation results generated. Options are AVERAGED (report time-averaged results), MINIMUM (report only minimum values), MAXIMUM (report only maximum values), RANGE (report difference between minimum and maximum values) and NONE (report full time series). Enum:'averaged, minimum, maximum, range, none'
       enum:
         - averaged
         - maximum
@@ -954,7 +987,7 @@ SimulationScenario:
         model: https://schema.org/string
         type: Property
     status:
-      description: 'The dynamic state of the node. Enum:''OPEN, CLOSED, CV'''
+      description: The dynamic state of the node. Enum:'OPEN, CLOSED, CV'
       enum:
         - OPEN
         - CLOSED
@@ -964,7 +997,7 @@ SimulationScenario:
         model: https://schema.org/Text
         type: Property
     supply:
-      description: 'Observed supply at the node (junction, tank or reservoir)'
+      description: Observed supply at the node (junction, tank or reservoir)
       properties:
         observedBy:
           anyOf:
@@ -989,7 +1022,7 @@ SimulationScenario:
       x-ngsi:
         type: Property
     tag:
-      description: 'An optional text string used to assign the pipe to a category, perhaps one based on age or material'
+      description: An optional text string used to assign the pipe to a category, perhaps one based on age or material
       type: string
       x-ngsi:
         model: https://schema.org/Text
@@ -1014,7 +1047,7 @@ SimulationScenario:
           type: string
         - format: uri
           type: string
-      description: 'URI of node being traced in the quality analysis. Mandatory if ''qualityType'' is TRACE, otherwise not required'
+      description: URI of node being traced in the quality analysis. Mandatory if 'qualityType' is TRACE, otherwise not required
       x-ngsi:
         model: https://schema.org/URL
         type: Relationship
@@ -1032,7 +1065,7 @@ SimulationScenario:
       x-ngsi:
         type: Property
     unbalanced:
-      description: 'Determines what happens if a hydraulic solution cannot be reached within the allowed number of trials. Allowable options are STOP (halt analysis), CONTINUE (continue analysis but with a warning message) and CONTINUE_N (continue for another N trials, where the value of N is given by ''unbalancedN''). Enum:''stop, continue, continue_N'''
+      description: Determines what happens if a hydraulic solution cannot be reached within the allowed number of trials. Allowable options are STOP (halt analysis), CONTINUE (continue analysis but with a warning message) and CONTINUE_N (continue for another N trials, where the value of N is given by 'unbalancedN'). Enum:'stop, continue, continue_N'
       enum:
         - stop
         - continue
@@ -1042,7 +1075,7 @@ SimulationScenario:
         model: https://schema.org/Text
         type: Property
     unbalancedN:
-      description: 'Number of additional trials allowed if ''unbalanced'' is set to continue_N. Mandatory if ''unbalanced'' is set to continue_N, else not required'
+      description: Number of additional trials allowed if 'unbalanced' is set to continue_N. Mandatory if 'unbalanced' is set to continue_N, else not required
       type: number
       x-ngsi:
         model: https://schema.org/Number
@@ -1065,7 +1098,7 @@ SimulationScenario:
       x-ngsi:
         type: Relationship
     valveType:
-      description: 'Type of valve according to valve categories. Enum:''FCV, GPV, PBV, PRV, PSV, TCV'''
+      description: Type of valve according to valve categories. Enum:'FCV, GPV, PBV, PRV, PSV, TCV'
       enum:
         - FCV
         - GPV
@@ -1077,7 +1110,7 @@ SimulationScenario:
       x-ngsi:
         type: Property
     velocity:
-      description: 'Observed velocity in the link (pipe, valve or pump)'
+      description: Observed velocity in the link (pipe, valve or pump)
       properties:
         observedBy:
           description: Where the velocity has been observed
@@ -1110,8 +1143,8 @@ SimulationScenario:
     - type
     - hasInputNetwork
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/blob/master/SimulationScenario/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/data-model.WaterNetworkManagementEPANET/Simulation/schema.json
   x-model-tags: FIWARE4WATER
