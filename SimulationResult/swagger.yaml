@@ -1,52 +1,90 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SimulationResult: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/SimulationResult/model.yaml#/SimulationResult"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/SimulationResult/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic simulation result made for the Water Network Management domain. This entity is primarily associated with the water network management vertical and related IoT applications.
   title: SimulationResult
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SimulationResult
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/SimulationResult/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/SimulationResult/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic simulation result made for the Water Network Management domain. This entity is primarily associated with the water network management vertical and related IoT applications.
+  version: 0.0.2
+externalDocs:
+  description: SimulationResult data model
+  url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/tree/master/SimulationResult
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSimulationResultEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SimulationResult
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SimulationResult'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/SimulationResult/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SimulationResult:01
+                    type: SimulationResult
+                    description: Free Text
+                    hasInputNetwork: urn:ngsi-ld:WaterNetwork:01
+                    outputFile: c://epanetsimulations/simulationResult.bin
+                    outputParameters:
+                    - parameter: waterLevel
+                      value: 50
+                      targetURI: urn:ngsi-ld:Valve:V1
+                    - parameter: initialQuality
+                      value: 2
+                      targetURI: urn:ngsi-ld:Tank:T1
+                    refSimulationScenario: urn:ngsi-ld:Simulation:01
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/SimulationResult/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SimulationResult:01
+                    type: SimulationResult
+                    description:
+                      type: Property
+                      value: Free Text
+                    hasInputNetwork:
+                      type: Relationship
+                      object: urn:ngsi-ld:WaterNetwork:01
+                    outputFile:
+                    - type: Relationship
+                      object: c://epanetsimulations/simulationResult.bin
+                    refSimulationScenario:
+                      type: Relationship
+                      object: urn:ngsi-ld:Simulation:01
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+components:
+  schemas:
+    SimulationResult:
+      $ref: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/SimulationResult/model.yaml#/SimulationResult

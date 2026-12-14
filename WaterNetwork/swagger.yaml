@@ -1,52 +1,95 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WaterNetwork: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/WaterNetwork/model.yaml#/WaterNetwork"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/WaterNetwork/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic network made for the Water Network Management domain. This entity is primarily associated with the water network management vertical and related IoT applications.
   title: WaterNetwork
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WaterNetwork
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/WaterNetwork/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/WaterNetwork/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic network made for the Water Network Management domain. This entity is primarily associated with the water network management vertical and related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: WaterNetwork data model
+  url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/tree/master/WaterNetwork
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWaterNetworkEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WaterNetwork
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WaterNetwork'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/WaterNetwork/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WaterNetwork:01
+                    type: WaterNetwork
+                    description: Free Text
+                    hasSubNetwork:
+                    - urn:ngsi-ld:Network:12-70d4l-4da9
+                    - urn:ngsi-ld:Network:A14-14d4B-4vvc
+                    isComposedOf:
+                    - urn:ngsi-ld:Tank:T1
+                    - urn:ngsi-ld:Pipe:P1
+                    - urn:ngsi-ld:Junction:J1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/WaterNetwork/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WaterNetwork:01
+                    type: WaterNetwork
+                    description:
+                      type: Property
+                      value: Free Text
+                    hasSubNetwork:
+                    - type: Relationship
+                      object: urn:ngsi-ld:Network:12-70d4l-4da9
+                      datasetId: urn:ngsi-ld:Dataset:NetworkN1
+                    - type: Relationship
+                      object: urn:ngsi-ld:Network:A14-14d4B-4vvc
+                      datasetId: urn:ngsi-ld:Dataset:NetworkN2
+                    isComposedOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:Tank:T1
+                      datasetId: urn:ngsi-ld:Dataset:TankT1
+                    - type: Relationship
+                      object: urn:ngsi-ld:Pipe:P1
+                      datasetId: urn:ngsi-ld:Dataset:PipeP1
+                    - type: Relationship
+                      object: urn:ngsi-ld:Junction:J1
+                      datasetId: urn:ngsi-ld:Dataset:JunctionJ1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+components:
+  schemas:
+    WaterNetwork:
+      $ref: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/WaterNetwork/model.yaml#/WaterNetwork

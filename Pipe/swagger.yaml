@@ -1,52 +1,157 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Pipe: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pipe/model.yaml#/Pipe"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pipe/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic pipe made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
   title: Pipe
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Pipe
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pipe/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pipe/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic pipe made for the Water Network Management domain. This entity is primarily associated with the water management vertical and related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: Pipe data model
+  url: https://github.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/tree/master/Pipe
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPipeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Pipe
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Pipe'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pipe/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Pipe:74azsty-70d4l-4da9-b7d0-3340ef655nnb
+                    type: Pipe
+                    bulkCoeff: 72.4549
+                    description: Free Text
+                    diameter: 203.0
+                    endsAt: urn:ngsi-ld:Reservoir:1863179e-3768-4480-9167-ff21f870dd19
+                    initialStatus: OPEN
+                    length: 52.9
+                    minorLoss: 72.4549
+                    roughness: 72.4549
+                    startsAt: urn:ngsi-ld:Junction:63fe7d79-0d4c-4da9-b7d0-3340efa0656a
+                    status: OPEN
+                    tag: DMA1
+                    wallCoeff: 72.4549
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pipe/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Pipe:74azsty-70d4l-4da9-b7d0-3340ef655nnb
+                    type: Pipe
+                    bulkCoeff:
+                      type: Property
+                      value: 72.4549
+                      unitCode: E91
+                    description:
+                      type: Property
+                      value: Free Text
+                    diameter:
+                      type: Property
+                      value: 203.0
+                      unitCode: MMT
+                    endsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:Reservoir:1863179e-3768-4480-9167-ff21f870dd19
+                    flow:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 20
+                        unitCode: G51
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    initialStatus:
+                      type: Property
+                      value: OPEN
+                    length:
+                      type: Property
+                      value: 52.9
+                      unitCode: MTR
+                    minorLoss:
+                      type: Property
+                      value: 72.4549
+                      unitCode: C62
+                    quality:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 0.5
+                        unitCode: F27
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    roughness:
+                      type: Property
+                      value: 72.4549
+                      unitCode: C62
+                    startsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:Junction:63fe7d79-0d4c-4da9-b7d0-3340efa0656a
+                    status:
+                      type: Property
+                      value: OPEN
+                    tag:
+                      type: Property
+                      value: DMA1
+                    velocity:
+                      type: Property
+                      value:
+                        type: Property
+                        value: 2
+                        unitCode: MTS
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:device-9845A
+                    vertices:
+                      type: GeoProperty
+                      value:
+                        type: MultiPoint
+                        coordinates:
+                        - - 24.40623
+                          - 60.17966
+                        - - 24.50623
+                          - 60.27966
+                    wallCoeff:
+                      type: Property
+                      value: 72.4549
+                      unitCode: RRC
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistributionManagementEPANET/master/context.jsonld
+components:
+  schemas:
+    Pipe:
+      $ref: https://smart-data-models.github.io/dataModel.WaterDistributionManagementEPANET/Pipe/model.yaml#/Pipe
